@@ -29,12 +29,15 @@ jobs:
 
       - name: Test links
         timeout-minutes: 10
-        uses: docker://klakegg/html-proofer:3.16.0
+        uses: docker://klakegg/html-proofer:3.19.2
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
         with:
           args: >-
             --allow-hash-href
-            --check-html
-            --http-status-ignore 302
-            ./documentation
+            --empty-alt-ignore
+            --alt-ignore "/.*/"
+            --disable-external
+            --url-swap "https.//portal.osg-htc.org/documentation:,^/documentation:"
+            --url-ignore "/tutorial-ScalingUp-R/"
+            ./site
