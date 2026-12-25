@@ -216,18 +216,18 @@
 
 
 
-{% if nav|length>1 %}
+{% if nav.items|length>1 %}
     <div class="top-hr">
-        {% for nav_item in nav %}
+        {% for section in nav.items %}
             {% if not loop.first %}
                 <div class="parent-doc">
-                    <h2>{{ nav_item.title }}</h2>
+                    <h2>{{ section.title }}</h2>
                     <div class="sub-doc">
-                        {% for nav_item in nav_item.children %}
+                        {% for group in section.children %}
                             <div class="child">
-                                <h3>{{ nav_item.title }}</h3>
+                                <h3>{{ group.title }}</h3>
                                 <ul>
-                                    {% for nav_item in nav_item.children %}
+                                    {% for nav_item in group.children %}
                                         <li class="{% if nav_item.active%}current{% endif %}">
                                             <a href="{{ nav_item.url|url }}">{{ nav_item.title }}</a>
                                         </li>

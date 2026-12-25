@@ -9,6 +9,7 @@ theme:
   features:
     - navigation.tabs
   name: material
+  variant: classic
   logo: assets/OSG_Logo.svg
   favicon: assets/OSG_Logo.svg
   custom_dir: overrides
@@ -22,8 +23,8 @@ markdown_extensions:
       permalink: True
   - attr_list
   - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
 
 extra_css:
   - stylesheets/code-highlight.css
