@@ -8,4 +8,6 @@ echo "I have built the User Documentation"
 
 cd /docs
 
- exec mkdocs "$@"
+python3 scripts/build-config.py
+
+exec zensical "$@" -f mkdocs.build.yml

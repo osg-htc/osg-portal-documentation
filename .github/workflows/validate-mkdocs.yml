@@ -15,14 +15,18 @@ jobs:
         with:
           fetch-depth: 0
           submodules: 'recursive'
-      - name: Build MkDocs pages
-        uses: docker://squidfunk/mkdocs-material:8.2.8
-        timeout-minutes: 1
+      - uses: actions/setup-python@v4
         with:
-          args: >-
-            build
-            --verbose
-            --strict
+          python-version: '3.13'
+
+      - name: Build Zensical pages
+        timeout-minutes: 5
+        run: |
+          pip install -r requirements.txt
+          python scripts/build-config.py
+          zensical build --clean --strict -f mkdocs.build.yml
+          test -s site/llms.txt
+          test -s site/llms-full.txt
 
       - id: format-github-repo
         run: echo "repo-name=${GITHUB_REPOSITORY#*\/}" >> $GITHUB_OUTPUT

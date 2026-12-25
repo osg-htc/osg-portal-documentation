@@ -1,0 +1,2 @@
+PyYAML>=6,<7
+zensical==0.1.8

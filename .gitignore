@@ -1,1 +1,4 @@
 update/apikey.ini
+site/
+.cache/
+mkdocs.build.yml
